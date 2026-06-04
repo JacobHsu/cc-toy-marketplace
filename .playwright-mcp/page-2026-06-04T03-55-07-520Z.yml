@@ -1,0 +1,30 @@
+- generic [ref=e2]:
+  - region "Notifications (F8)":
+    - list
+  - region "Notifications alt+T"
+  - generic [ref=e199]:
+    - generic [ref=e200]:
+      - generic [ref=e201]:
+        - img "Toy Bear" [ref=e203]
+        - generic [ref=e204]:
+          - heading "Toy Bear" [level=1] [ref=e205]
+          - paragraph [ref=e206]: $199
+          - generic [ref=e207]:
+            - paragraph [ref=e208]: "Seller: user002 Lai"
+            - generic "Online" [ref=e209]
+      - button [ref=e210] [cursor=pointer]:
+        - img [ref=e211]
+    - generic [ref=e214]:
+      - generic [ref=e215]:
+        - generic [ref=e216]: Today
+        - generic [ref=e218]:
+          - generic [ref=e219]: Hi, is this still available?
+          - paragraph [ref=e220]: 11:54 AM
+      - generic [ref=e232]:
+        - generic [ref=e233]: Can you give me discount?
+        - paragraph [ref=e234]: 11:55 AM
+    - generic [ref=e222]:
+      - button [ref=e223] [cursor=pointer]:
+        - img [ref=e224]
+      - textbox "Aa" [active] [ref=e229]
+      - button "Send" [disabled]

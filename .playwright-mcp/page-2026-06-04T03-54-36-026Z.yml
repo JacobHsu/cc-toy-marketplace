@@ -1,0 +1,73 @@
+- generic [ref=e2]:
+  - region "Notifications (F8)":
+    - list [ref=e60]:
+      - status [ref=e184]:
+        - generic [ref=e185]:
+          - generic [ref=e186]: Success
+          - generic [ref=e187]: Message sent to seller
+        - button [ref=e188] [cursor=pointer]:
+          - img [ref=e189]
+  - region "Notifications alt+T"
+  - generic [ref=e107]:
+    - banner [ref=e108]:
+      - button [ref=e109] [cursor=pointer]:
+        - img
+      - button "Marketplace Logo" [ref=e111] [cursor=pointer]:
+        - img "Marketplace Logo" [ref=e112]
+      - generic [ref=e113]:
+        - button [ref=e114] [cursor=pointer]:
+          - generic [ref=e115]:
+            - img
+        - button [ref=e116] [cursor=pointer]:
+          - img
+    - generic [ref=e118]:
+      - region [ref=e121]:
+        - group [ref=e124]:
+          - img "Toy Bear - Image 1" [ref=e126]
+      - generic [ref=e127]:
+        - generic [ref=e128]:
+          - heading "Toy Bear" [level=1] [ref=e129]
+          - generic [ref=e130]: $199
+          - generic [ref=e131]:
+            - img [ref=e132]
+            - generic [ref=e135]: Mountain View, CA, USA
+        - generic [ref=e136]:
+          - generic [ref=e193]:
+            - img [ref=e195]
+            - generic [ref=e197]: Message sent to seller
+          - button "See conversation" [ref=e198] [cursor=pointer]
+        - generic [ref=e141]:
+          - generic [ref=e142] [cursor=pointer]:
+            - img [ref=e144]
+            - generic [ref=e147]: Share
+          - generic [ref=e148] [cursor=pointer]:
+            - img [ref=e150]
+            - generic [ref=e152]: Save
+        - generic [ref=e153]:
+          - heading "Seller information" [level=3] [ref=e155]
+          - generic [ref=e156]:
+            - generic [ref=e158]: U
+            - generic [ref=e159]:
+              - generic [ref=e160]: user002 Lai
+              - generic [ref=e161]: Joined in
+        - generic [ref=e163]:
+          - heading "Details" [level=3] [ref=e164]
+          - generic [ref=e165]:
+            - generic [ref=e166]:
+              - generic [ref=e167]: "Color:"
+              - generic [ref=e168]: white
+            - generic [ref=e169]:
+              - generic [ref=e170]: "Leather:"
+              - generic [ref=e171]: Cotton
+            - generic [ref=e172]:
+              - generic [ref=e173]: "Year purchased:"
+              - generic [ref=e174]: "2025"
+            - generic [ref=e175]:
+              - generic [ref=e176]: "Stamp:"
+              - generic [ref=e177]: 12345 52310421
+        - generic [ref=e178]:
+          - heading "Description" [level=3] [ref=e179]
+          - paragraph [ref=e181]: I bought this lovely toy bear last year but now my 3-year-old boy has 20+ toys so I need to clean up a bit!
+        - button "Back" [ref=e182] [cursor=pointer]:
+          - img
+          - text: Back
