@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import * as Sentry from "@sentry/react";
 import { PresenceProvider } from "@/contexts/PresenceProvider";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
@@ -20,9 +21,18 @@ import SavedItems from "./pages/SavedItems";
 const queryClient = new QueryClient();
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <PresenceProvider>
+  <Sentry.ErrorBoundary
+    fallback={
+      <div className="min-h-screen flex items-center justify-center p-6 text-center">
+        <p className="text-body text-foreground">
+          Something went wrong. The error has been reported and we're looking into it.
+        </p>
+      </div>
+    }
+  >
+    <QueryClientProvider client={queryClient}>
+      <TooltipProvider>
+        <PresenceProvider>
         <Toaster />
         <Sonner />
         <BrowserRouter>
@@ -43,9 +53,10 @@ const App = () => (
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
-      </PresenceProvider>
-    </TooltipProvider>
-  </QueryClientProvider>
+        </PresenceProvider>
+      </TooltipProvider>
+    </QueryClientProvider>
+  </Sentry.ErrorBoundary>
 );
 
 export default App;

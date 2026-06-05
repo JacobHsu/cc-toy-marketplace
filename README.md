@@ -90,3 +90,51 @@ close the browser in the end.
 """
 
 ![End-to-end messaging between buyer and seller on the Toy Bear listing](e2e/end-to-end-message-toybear.png)
+
+
+### Go to Sentry sites 
+
+https://sentry.io/welcome/
+https://github.com/getsentry/sentry-mcp
+
+### Set up Sentry Server 
+
+.mcp.json
+===
+...
+  "sentry": {
+    "type": "http",
+    "url": "https://mcp.sentry.dev/mcp"
+  }
+...
+===
+
+claude --dangerously-skip-permissions
+/mcp 
+
+ask """
+create a new sentry project by using the current code base. use the About. ts page to test the functionality
+"""
+
+> check out the Sentry Page (ex. [https://youremailaccount.sentry.io)
+ > note: Either you need to fill in the DSN yourself, or Claude Code is smart enough to use `mcp__sentry__find_dsns` tool to find that DSN for you. 
+
+ask """
+restart the web server 
+"""
+> note: either the web server is started by the previous prompt, or you just ask Claude Code to restart no matter what 
+
+> Go to 'About Marketplace' page > click those buttons created by Sentry MCP > Go back to Sentry project page and check
+
+
+ask """
+let's detect if the information of the product created in @CreateListingForm.tsx include any cursing words like 'fuck', 'murder', use Sentry.captureMessage to send those out
+"""
+
+ask """
+restart the web server 
+"""
+
+> Go to Toy Marketplace page > Sign in > click 'I want to sell' > Create Listing > append "FUCK" to the Product Name field > Submit 
+
+> check out the Sentry Page (ex. [https://youremailaccount.sentry.io)
