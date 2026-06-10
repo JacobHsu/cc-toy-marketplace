@@ -6,6 +6,9 @@
 
 import { appendFileSync } from 'fs';
 import { execSync } from 'child_process';
+import { pathToFileURL } from 'url';
+import { platform } from 'os';
+import { resolve } from 'path';
 
 interface NotificationHookInput {
   notification_type: string;
@@ -25,10 +28,35 @@ function logDebug(message: string): void {
   appendFileSync(logPath, logEntry);
 }
 
+function buildPlayCommand(soundFile: string): string {
+  // Resolve to an absolute path so player commands (and PowerShell URIs) work
+  // regardless of the hook's current working directory.
+  const abs = resolve(soundFile);
+  switch (platform()) {
+    case 'darwin':
+      return `afplay "${abs}"`;
+    case 'win32': {
+      // SoundPlayer only handles WAV; use WPF MediaPlayer so .mp3 works too.
+      const ps = [
+        'Add-Type -AssemblyName presentationCore;',
+        '$p = New-Object System.Windows.Media.MediaPlayer;',
+        `$p.Open([uri]'${abs.replace(/'/g, "''")}');`,
+        '$p.Play();',
+        'Start-Sleep -Seconds 3;',
+        '$p.Close();'
+      ].join(' ');
+      return `powershell -NoProfile -ExecutionPolicy Bypass -Command "${ps}"`;
+    }
+    default:
+      // Linux/other: try paplay then aplay.
+      return `paplay "${abs}" || aplay "${abs}"`;
+  }
+}
+
 function playNotificationSound(soundFile: string): boolean {
   try {
-    logDebug(`Playing notification sound: ${soundFile}`);
-    execSync(`afplay ${soundFile}`, {
+    logDebug(`Playing notification sound: ${soundFile} (platform: ${platform()})`);
+    execSync(buildPlayCommand(soundFile), {
       stdio: 'pipe',
       timeout: 5000 // 5 second timeout
     });
@@ -118,6 +146,8 @@ function main(): void {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+// Use pathToFileURL so this comparison works on Windows (backslashes,
+// drive letters) as well as POSIX paths.
+if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   main();
 }
