@@ -2,6 +2,22 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Skills Usage Priority
+
+**CRITICAL**: Before starting ANY task, check if a skill is relevant and invoke it IMMEDIATELY as the first action.
+
+### Workflow
+```
+User request → Identify skills needed → Invoke skill(s) FIRST → Follow skill instructions
+```
+
+NOT:
+```
+User request → Start planning/exploring → Mention skill later ❌
+```
+
+If unsure whether a skill applies, invoke it anyway - the skill will provide specialized guidance.
+
 ## What this is
 
 A second-hand toy marketplace SPA: browse/search listings, create & edit listings with images, save favorites, and message sellers in real time. Bootstrapped with Lovable (`lovable-tagger` runs in dev). Frontend is Vite + React 18 + TypeScript + shadcn/ui (Radix) + Tailwind; backend is entirely Supabase (Postgres + Auth + Storage + Realtime).
